@@ -1,0 +1,53 @@
+/* 名字一键模糊 —— 样式 */
+:root { --nb-blur: 7px; }
+
+/* 聊天消息里的名字（角色名 / 用户名 / 群聊发言人） */
+body.nb-on.nb-names .mes .ch_name,
+body.nb-on.nb-names .mes .ch_name .name_text,
+body.nb-on.nb-names .mes .name_text,
+body.nb-on.nb-names #chat .name_text,
+body.nb-on.nb-names .mes[is_user="true"] .ch_name,
+body.nb-on.nb-names .mes .avatar + .mes_block .ch_name {
+  filter: blur(var(--nb-blur)) !important;
+  transition: filter .18s ease;
+  user-select: none;
+}
+
+/* 可选：一起糊掉头像和聊天图片 */
+body.nb-on.nb-avatars .mes .avatar,
+body.nb-on.nb-avatars .mes .avatar img,
+body.nb-on.nb-avatars .avatar img { filter: blur(14px) !important; }
+body.nb-on.nb-images .mes .mes_img,
+body.nb-on.nb-images .mes_text img { filter: blur(14px) !important; }
+
+/* 不模糊插件自己的按钮 */
+body.nb-on #nb-toggle-btn, body.nb-on #nb-toggle-btn * { filter: none !important; }
+
+/* 顶栏小按钮 */
+#nb-toggle-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 1px solid rgba(128, 128, 128, .35);
+  background: transparent;
+  color: inherit;
+  opacity: .75;
+  user-select: none;
+  transition: all .15s ease;
+}
+#nb-toggle-btn:hover { opacity: 1; }
+#nb-toggle-btn.nb-active { opacity: 1; border-color: #e05a5a; color: #e05a5a; box-shadow: 0 0 0 1px rgba(224,90,90,.25) inset; }
+#nb-toggle-btn .nb-dot { width: 7px; height: 7px; border-radius: 50%; background: #8a8a8a; }
+#nb-toggle-btn.nb-active .nb-dot { background: #e05a5a; box-shadow: 0 0 6px #e05a5a; }
+
+/* 设置面板 */
+.nb-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px; }
+.nb-settings-row label { font-size: 13px; }
+.nb-range-row { display: flex; align-items: center; gap: 8px; }
+.nb-hint { font-size: 11px; opacity: .6; line-height: 1.5; margin-top: 4px; }
