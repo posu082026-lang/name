@@ -1,0 +1,12 @@
+{
+  "display_name": "马赛克 · 名字一键模糊",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "whitelotus",
+  "version": "2.0.0",
+  "homePage": "",
+  "description": "输入要藏的名字，正文和标题里所有出现的人名都会被模糊/色块挡住，一键开关。"
+}
